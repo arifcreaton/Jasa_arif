@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usaha & Jasa Arif - Wonosobo</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #0f172a; color: #f8fafc; margin: 0; padding: 14px; }
+    .box { max-width: 480px; margin: auto; }
+    .profil {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      padding: 18px; border-radius: 16px; margin-bottom: 14px; text-align: center;
+    }
+    .profil h1 { margin: 0 0 6px; font-size: 20px; }
+    .profil p { margin: 0; font-size: 13px; color: #e0f2fe; line-height: 1.45; }
+    .tag {
+      display: inline-block; background: rgba(0,0,0,0.28); padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; margin-top: 8px;
+    }
+    .kartu {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .judul { font-size: 16px; font-weight: bold; color: #38bdf8; }
+    .ket { font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+    .bawah { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .harga { font-size: 15px; font-weight: bold; color: #4ade80; }
+    .btn-wa {
+      background: #16a34a; color: #fff; border: none; padding: 9px 14px;
+      border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="profil">
+      <h1>⭐ Layanan &amp; Usaha Arif (Wonosobo)</h1>
+      <p>📍 Area Wonosobo &amp; Sekitarnya<br>Amanah • Cepat Datang • Harga Bersahabat</p>
+      <span class="tag">⏰ Buka Setiap Hari: 07.00 – 21.00 WIB</span>
+    </div>
+
+    <div id="wadahKatalog"></div>
+  </div>
+
+  <script>
+    // GANTI NOMOR WA KAMU DI SINI (pakai 62 di depan, tanpa tanda +)
+    const NOMOR_WA = "6288224170029";
+
+    const DAFTAR_JASA = [
+      {
+        nama: "📱 Servis HP & Jual Beli HP",
+        ket: "Terima servis HP (ganti LCD, baterai, konektor cas, software/lupa pola) serta jual beli HP second/minus area Wonosobo.",
+        harga: "Cek & Tanya Harga"
+      },
+      {
+        nama: "🦆 Jual Beli Entok & DOC (Wonosobo)",
+        ket: "Terima jual & beli entok hidup (anakan/DOD, remaja, indukan) maupun bibit DOC sehat. Bisa COD/pantau langsung area Wonosobo.",
+        harga: "Tanya Harga"
+      },
+      {
+        nama: "💌 Jasa Buat Undangan Online (Digital)",
+        ket: "Undangan web nikahan, khitanan, & syukuran. Ada nama tamu otomatis, hitung mundur hari H, Google Maps, & amplop digital.",
+        harga: "Mulai Rp 50.000"
+      },
+      {
+        nama: "🛵 Jasa Antar Jemput / Ojol Pribadi",
+        ket: "Antar jemput sekolah, kerja, belanja pasar, atau kirim paket/barang cepat wilayah Wonosobo & sekitarnya.",
+        harga: "Sesuai Jarak"
+      },
+      {
+        nama: "🔥 Servis Kompor Gas Panggilan",
+        ket: "Benerin kompor api merah, mampet, susah nyala, cek selang/regulator, atau bersihkan tungku langsung datang ke rumah.",
+        harga: "Mulai Rp 35.000"
+      },
+      {
+        nama: "♻️ Jual Beli Rongsok (Barang Bekas)",
+        ket: "Terima beli besi tua, kardus, botol plastik, tembaga, aki bekas, & barang bekas rumah tangga. Siap jemput ke lokasi!",
+        harga: "Timbang Jujur"
+      }
+    ];
+
+    function esc(t) {
+      return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    document.getElementById("wadahKatalog").innerHTML = DAFTAR_JASA.map(item => {
+      const pesan = `Halo Mas Arif (Wonosobo), saya minat dengan: *${item.nama}* (${item.harga}). Mohon infonya.`;
+      const link = `https://api.whatsapp.com/send?phone=${NOMOR_WA}&text=${encodeURIComponent(pesan)}`;
+
+      return `
+        <div class="kartu">
+          <div class="judul">${esc(item.nama)}</div>
+          <div class="ket">${esc(item.ket)}</div>
+          <div class="bawah">
+            <span class="harga">${esc(item.harga)}</span>
+            <a class="btn-wa" href="${link}">💬 Pesan WA</a>
+          </div>
+        </div>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>
